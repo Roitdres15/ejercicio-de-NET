@@ -1,0 +1,24 @@
+@host = http://localhost:5000
+
+GET {{host}}/api/libros
+
+###
+GET {{host}}/api/libros?autor=garcía
+
+###
+GET {{host}}/api/libros/1
+
+###
+POST {{host}}/api/libros
+Content-Type: application/json
+
+{ "titulo": "Pedro Páramo", "autor": "Juan Rulfo", "añoPublicacion": 1955 }
+
+###
+PUT {{host}}/api/libros/1
+Content-Type: application/json
+
+{ "titulo": "Cien años de soledad (ed. especial)", "autor": "Gabriel García Márquez", "añoPublicacion": 1967 }
+
+###
+DELETE {{host}}/api/libros/2
