@@ -1,0 +1,6 @@
+@EjercicioM3NET1_HostAddress = http://localhost:5123
+
+GET {{EjercicioM3NET1_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

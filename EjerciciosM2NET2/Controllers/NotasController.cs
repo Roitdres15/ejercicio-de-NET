@@ -16,24 +16,39 @@ public class NotasController : ControllerBase
         _notaService = notaService;
     }
 
-    // GET api/notas?titulo=&contenido=&fechaInicio=&fechaFin=&categoriaId=&estado=&pagina=1&tamanoPagina=10
+    // GET api/notas?titulo=&contenido=&fechaInicio=&fechaFin=&pagina=1&tamanoPagina=10
     [HttpGet]
-    [ProducesResponseType(typeof(PaginaResult<Nota>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IEnumerable<Nota>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<PaginaResult<Nota>>> ObtenerNotas([FromQuery] NotaFiltro filtro)
+    public async Task<ActionResult<IEnumerable<Nota>>> ObtenerNotas([FromQuery] NotaBusqueda busqueda)
     {
-        return Ok(await _notaService.ObtenerAsync(filtro));
-    }
+        var filtro = new NotaFiltro
+        {
+            Titulo = busqueda.Titulo,
+            Contenido = busqueda.Contenido,
+            FechaInicio = busqueda.FechaInicio,
+            FechaFin = busqueda.FechaFin,
 
+        };
+
+        
+        var resultado = await _notaService.ObtenerAsync(filtro);
+        return Ok(resultado.Items);
+    }
     // GET api/notas/categoria/2
     [HttpGet("categoria/{categoriaId:int:min(1)}")]
-    [ProducesResponseType(typeof(PaginaResult<Nota>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IEnumerable<Nota>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<PaginaResult<Nota>>> ObtenerNotasPorCategoria(
-        [FromRoute] int categoriaId, [FromQuery] NotaFiltro filtro)
+    public async Task<ActionResult<IEnumerable<Nota>>> ObtenerNotasPorCategoria([FromRoute] int categoriaId)
     {
-        filtro.CategoriaId = categoriaId;
-        return Ok(await _notaService.ObtenerAsync(filtro));
+        var filtro = new NotaFiltro
+        {
+            CategoriaId = categoriaId,
+            TamanoPagina = int.MaxValue   
+        };
+        
+        var resultado = await _notaService.ObtenerAsync(filtro);
+        return Ok(resultado.Items);
     }
 
     // GET api/notas/1
@@ -51,8 +66,15 @@ public class NotasController : ControllerBase
     [HttpPost]
     [ProducesResponseType(typeof(Nota), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<ActionResult<Nota>> CrearNota([FromBody] Nota nota)
+    public async Task<ActionResult<Nota>> CrearNota([FromBody] NotaRequest request)
     {
+        var nota = new Nota
+        {
+            CategoriaId = request.CategoriaId,
+            Titulo = request.Titulo,
+            Contenido = request.Contenido
+        };
+
         var id = await _notaService.CrearAsync(nota);
         var creada = await _notaService.ObtenerPorIdAsync(id);
         return CreatedAtRoute("ObtenerNotaPorId", new { id }, creada);
@@ -63,12 +85,16 @@ public class NotasController : ControllerBase
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> ActualizarNota([FromRoute] int id, [FromBody] Nota nota)
+    public async Task<IActionResult> ActualizarNota([FromRoute] int id, [FromBody] NotaRequest request)
     {
-        if (nota.Id != 0 && nota.Id != id)
-            return BadRequest("El id de la ruta no coincide con el id de la nota.");
+        var nota = new Nota
+        {
+            Id = id,
+            CategoriaId = request.CategoriaId,
+            Titulo = request.Titulo,
+            Contenido = request.Contenido
+        };
 
-        nota.Id = id;
         var actualizada = await _notaService.ActualizarAsync(nota);
         if (!actualizada) return NotFound($"No existe la nota con id {id}.");
 

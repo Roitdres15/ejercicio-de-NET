@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="EjercicioM2NET1/EjercicioM2NET1.csproj" />
-  <Project Path="EjerciciosM2NET2/EjerciciosM2NET2.csproj" Id="a12293c6-7847-4358-be96-5292f30e96f5" />
+  <Project Path="EjercicioM3NET1/EjercicioM3NET1.csproj" Id="ce122326-e99a-4251-adc9-ed737e66c760" />
+  <Project Path="EjerciciosM2NET2/EjercicioM2NET2.csproj" Id="a12293c6-7847-4358-be96-5292f30e96f5" />
 </Solution>
