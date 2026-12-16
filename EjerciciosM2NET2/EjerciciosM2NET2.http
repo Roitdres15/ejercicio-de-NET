@@ -1,6 +1,66 @@
 @EjerciciosM2NET2_HostAddress = http://localhost:5017
 
+
+
+### Cambiar a inactiva
+PATCH {{host}}/api/notas/1/estado
+Content-Type: application/json
+
+{ "estado": "I" }
+
+### Debe dar 400 (estado inválido)
+PATCH {{host}}/api/notas/1/estado
+Content-Type: application/json
+
+{ "estado": "X" }
+
+### Ver solo las inactivas
+GET {{host}}/api/notas?estado=I
+
+### Categoría inexistente: debe dar 400 con mensaje
+POST {{host}}/api/notas
+Content-Type: application/json
+
+{ "categoriaId": 999, "titulo": "Prueba", "contenido": "Prueba" }
+
 GET {{EjerciciosM2NET2_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+GET {{host}}/api/categorias
+
+###
+GET {{host}}/api/categorias?nombre=trabajo
+
+###
+GET {{host}}/api/notas?pagina=1&tamanoPagina=5
+
+###
+GET {{host}}/api/notas?titulo=reunión&fechaInicio=2026-01-01&fechaFin=2026-12-31
+
+###
+GET {{host}}/api/notas/categoria/1
+
+###
+GET {{host}}/api/notas/1
+
+###
+POST {{host}}/api/notas
+Content-Type: application/json
+
+{ "categoriaId": 1, "titulo": "Nueva nota", "contenido": "Contenido de prueba" }
+
+### Debe dar 400 (título y contenido vacíos)
+POST {{host}}/api/notas
+Content-Type: application/json
+
+{ "categoriaId": 1, "titulo": "", "contenido": "" }
+
+###
+PUT {{host}}/api/notas/1
+Content-Type: application/json
+
+{ "categoriaId": 2, "titulo": "Título editado", "contenido": "Contenido editado" }
+
+###
+DELETE {{host}}/api/notas/1

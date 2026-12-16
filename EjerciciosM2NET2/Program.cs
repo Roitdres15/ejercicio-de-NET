@@ -1,17 +1,39 @@
+using System.Data;
+using System.Data.SqlClient;
+using EjercicioM2NET1.Middleware;
+using Microsoft.Data.SqlClient;
+using EjercicioM2NET1.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Controladores
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Conexión a SQL Server (Dapper la abre y la cierra solo)
+builder.Services.AddScoped<IDbConnection>(_ =>
+    new SqlConnection(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Servicios del Ejercicio 2
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<INotaService, NotaService>();
+
+// Manejo global de errores
+builder.Services.AddExceptionHandler<ManejadorExcepcionesGlobal>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Debe ir primero para capturar los errores del resto del pipeline
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
