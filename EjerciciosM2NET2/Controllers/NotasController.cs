@@ -16,7 +16,7 @@ public class NotasController : ControllerBase
         _notaService = notaService;
     }
 
-    // GET api/notas?titulo=&contenido=&fechaInicio=&fechaFin=&pagina=1&tamanoPagina=10
+    // GET api/notas?titulo=&contenido=&fechaInicio=&fechaFin=?
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<Nota>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -82,10 +82,10 @@ public class NotasController : ControllerBase
 
     // PUT api/notas/1
     [HttpPut("{id:int:min(1)}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(Nota), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> ActualizarNota([FromRoute] int id, [FromBody] NotaRequest request)
+    public async Task<ActionResult<Nota>> ActualizarNota([FromRoute] int id, [FromBody] NotaRequest request)
     {
         var nota = new Nota
         {
@@ -98,20 +98,22 @@ public class NotasController : ControllerBase
         var actualizada = await _notaService.ActualizarAsync(nota);
         if (!actualizada) return NotFound($"No existe la nota con id {id}.");
 
-        return NoContent();
+        return Ok(await _notaService.ObtenerPorIdAsync(id));
     }
 
     // PATCH api/notas/1/estado   body: { "estado": "I" }
-    [HttpPatch("{id:int:min(1)}/estado")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
+
+    // PUT api/notas/1/estado
+    [HttpPut("{id:int:min(1)}/estado")]
+    [ProducesResponseType(typeof(Nota), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> CambiarEstado([FromRoute] int id, [FromBody] CambiarEstadoRequest request)
+    public async Task<ActionResult<Nota>> CambiarEstado([FromRoute] int id, [FromBody] CambiarEstadoRequest request)
     {
         var cambiada = await _notaService.CambiarEstadoAsync(id, request.Estado);
         if (!cambiada) return NotFound($"No existe la nota con id {id} o ya fue eliminada.");
 
-        return NoContent();
+        return Ok(await _notaService.ObtenerPorIdAsync(id));
     }
 
     // DELETE api/notas/1  (eliminación lógica: Estado = 'N')

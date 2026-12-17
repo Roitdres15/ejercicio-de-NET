@@ -1,7 +1,6 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
-
 
 namespace EjercicioM2NET1.Middleware;
 
@@ -21,7 +20,13 @@ public class ManejadorExcepcionesGlobal : IExceptionHandler
 
         var (status, titulo, detalle) = exception switch
         {
-            // 547 = violación de llave foránea (la categoría no existe)
+            // 50001 = error propio de los procedimientos (registro duplicado)
+            SqlException { Number: 50001 } ex => (
+                StatusCodes.Status409Conflict,
+                "Registro duplicado",
+                ex.Message),
+
+            // 547 = llave foránea (la categoría no existe)
             SqlException { Number: 547 } => (
                 StatusCodes.Status400BadRequest,
                 "Referencia inválida",
@@ -43,6 +48,6 @@ public class ManejadorExcepcionesGlobal : IExceptionHandler
             new ProblemDetails { Status = status, Title = titulo, Detail = detalle },
             cancellationToken);
 
-        return true; // true = el error ya fue atendido
+        return true;
     }
 }

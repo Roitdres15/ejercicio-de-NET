@@ -24,7 +24,7 @@ public class NotaService : INotaService
         _db = db;
     }
 
-    // Fila que devuelve el SP: una Nota + el total de registros
+   
     private sealed class NotaFila : Nota
     {
         public int TotalRegistros { get; set; }
