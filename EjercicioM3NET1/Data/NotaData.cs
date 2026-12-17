@@ -7,7 +7,7 @@ namespace EjercicioM3NET1.Data;
 
 public interface INotaData
 {
-    Task<RespuestaPaginadaDto<Nota>> ObtenerAsync(NotaFiltroDto filtro);
+    Task<RespuestaPaginadaDto<Nota>> ObtenerAsync(NotaFiltroDto filtro, int? categoriaId = null);
     Task<Nota?> ObtenerPorIdAsync(int id);
     Task<int> CrearAsync(NotaRequestDto request);
     Task<bool> ActualizarAsync(int id, NotaRequestDto request);
@@ -24,18 +24,18 @@ public class NotaData : INotaData
         _db = db;
     }
 
-    public async Task<RespuestaPaginadaDto<Nota>> ObtenerAsync(NotaFiltroDto filtro)
+    public async Task<RespuestaPaginadaDto<Nota>> ObtenerAsync(NotaFiltroDto filtro, int? categoriaId = null)
     {
         var resultados = (await _db.QueryAsync<NotaConTotalDto>(
             "ObtenerNotas",
             new
             {
-                filtro.CategoriaId,
+                CategoriaId = categoriaId,
                 filtro.FechaInicio,
                 filtro.FechaFin,
                 filtro.Titulo,
                 filtro.Contenido,
-                filtro.Estado,
+                Estado = (string?)null,
                 filtro.Pagina,
                 filtro.TamanoPagina
             },

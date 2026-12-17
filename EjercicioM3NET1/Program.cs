@@ -1,4 +1,5 @@
 using EjercicioM3NET1.Data;
+using EjercicioM3NET1.Middleware;
 using GestionNotas.Api.Data;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -21,6 +22,9 @@ builder.Services.AddScoped<IDbConnection>(_ =>
 
 builder.Services.AddScoped<INotaData, NotaData>();
 builder.Services.AddScoped<ICategoriaData, CategoriaData>();
+
+builder.Services.AddExceptionHandler<ManejadorExcepcionesGlobal>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 // Configure the HTTP request pipeline.

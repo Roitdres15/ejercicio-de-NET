@@ -99,5 +99,18 @@ namespace EjercicioM3NET1.Controllers
 
             return Ok(await _categoriadata.ObtenerPorIdAsync(id));
         }
+
+        // PUT api/Categoria/1/eliminar  (eliminación lógica, devuelve el objeto eliminado)
+        [HttpPut("{id:int:min(1)}/eliminar")]
+        [ProducesResponseType(typeof(Categoria), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<Categoria>> EliminarCategoria([FromRoute] int id)
+        {
+            var eliminada = await _categoriadata.EliminarAsync(id);
+            if (eliminada is null)
+                return NotFound($"No existe la categoría con id {id} o ya fue eliminada.");
+
+            return Ok(eliminada);
+        }
     }
 }

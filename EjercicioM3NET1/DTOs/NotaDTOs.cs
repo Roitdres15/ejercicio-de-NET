@@ -19,12 +19,10 @@ public class NotaRequestDto
 
 public class NotaFiltroDto
 {
-    public int? CategoriaId { get; set; }
+    public string? Titulo { get; set; }
+    public string? Contenido { get; set; } // o Descripcion si prefieres llamarlo así
     public DateTime? FechaInicio { get; set; }
     public DateTime? FechaFin { get; set; }
-    public string? Titulo { get; set; }
-    public string? Contenido { get; set; }
-    public string? Estado { get; set; }
 
     [Range(1, int.MaxValue, ErrorMessage = "La página debe ser mayor o igual a 1.")]
     public int Pagina { get; set; } = 1;

@@ -30,13 +30,14 @@ namespace EjercicioM3NET1.Controllers
         [ProducesResponseType(typeof(RespuestaPaginadaDto<Nota>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<RespuestaPaginadaDto<Nota>>> ObtenerNotasPorCategoria(
-            [FromRoute] int categoriaId,
-            [FromQuery] NotaFiltroDto filtro)
+        [FromRoute] int categoriaId,
+        [FromQuery] NotaFiltroDto filtro)
         {
-            filtro.CategoriaId = categoriaId;
-            var resultado = await _notadata.ObtenerAsync(filtro);
+            var resultado = await _notadata.ObtenerAsync(filtro, categoriaId);
             return Ok(resultado);
         }
+
+
         // GET api/notas/1
         [HttpGet("{id:int:min(1)}", Name = "ObtenerNotaPorId")]
         [ProducesResponseType(typeof(Nota), StatusCodes.Status200OK)]
