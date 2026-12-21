@@ -20,13 +20,13 @@ public class ManejadorExcepcionesGlobal : IExceptionHandler
 
         var (status, titulo, detalle) = exception switch
         {
-            // 50001 = error propio de los procedimientos (registro duplicado)
+            // 50001 = error propio de los procedimientos 
             SqlException { Number: 50001 } ex => (
                 StatusCodes.Status409Conflict,
                 "Registro duplicado",
                 ex.Message),
 
-            // 547 = llave foránea (la categoría no existe)
+            // 547 = llave foránea 
             SqlException { Number: 547 } => (
                 StatusCodes.Status400BadRequest,
                 "Referencia inválida",

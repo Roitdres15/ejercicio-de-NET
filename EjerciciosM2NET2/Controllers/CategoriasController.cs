@@ -2,7 +2,7 @@
 using EjercicioM2NET1.Services;
 using EjercicioM2NET1.Utils;
 using Microsoft.AspNetCore.Mvc;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace EjercicioM2NET1.Controllers;
 

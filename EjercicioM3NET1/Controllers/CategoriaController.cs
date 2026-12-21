@@ -26,9 +26,11 @@ public class CategoriaController : ControllerBase
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IEnumerable<Categoria>>> ObtenerCategorias([FromQuery] string? nombre)
     {
+        if (string.IsNullOrWhiteSpace(nombre))
+            return Ok(Array.Empty<Categoria>());
+
         return Ok(await _categoriadata.ObtenerAsync(nombre));
     }
-
     // GET api/Categoria/1
     [HttpGet("{id}", Name = "ObtenerCategoriaPorId")]
     [ProducesResponseType(typeof(Categoria), StatusCodes.Status200OK)]

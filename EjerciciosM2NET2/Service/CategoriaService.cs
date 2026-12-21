@@ -65,7 +65,7 @@ public class CategoriaService : ICategoriaService
         return filas > 0;
     }
 
-    // Devuelve la categoría eliminada, o null si no existía / ya estaba eliminada
+  
     public Task<Categoria?> EliminarAsync(int id)
     {
         return _db.QuerySingleOrDefaultAsync<Categoria>(

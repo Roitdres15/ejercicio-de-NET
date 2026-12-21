@@ -8,7 +8,6 @@ using System.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// 1. Controladores + Validación global + Trim automático + Respuestas RFC 9110 en español
 builder.Services
     .AddControllers(options => options.Filters.Add<ValidacionGlobalFilter>())
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new TrimStringConverter()))
@@ -18,8 +17,7 @@ builder.Services
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// 3. Conexión a SQL Server y clases Data (Dapper)
-// (Si en tu proyecto ya usas DbConnectionFactory en lugar de IDbConnection directo, conserva esa línea)
+// 3. Conexión a SQL Server y clases Data 
 builder.Services.AddScoped<IDbConnection>(_ =>
     new SqlConnection(builder.Configuration.GetConnectionString("DefaultConnection")));
 

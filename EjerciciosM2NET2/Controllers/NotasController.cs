@@ -101,8 +101,6 @@ public class NotasController : ControllerBase
         return Ok(await _notaService.ObtenerPorIdAsync(id));
     }
 
-    // PATCH api/notas/1/estado   body: { "estado": "I" }
-
     // PUT api/notas/1/estado
     [HttpPut("{id:int:min(1)}/estado")]
     [ProducesResponseType(typeof(Nota), StatusCodes.Status200OK)]
