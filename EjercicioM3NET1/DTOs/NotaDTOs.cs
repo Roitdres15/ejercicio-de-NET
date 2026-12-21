@@ -24,11 +24,11 @@ public class NotaFiltroDto
     public DateTime? FechaInicio { get; set; }
     public DateTime? FechaFin { get; set; }
 
-    [Range(1, int.MaxValue, ErrorMessage = "La página debe ser mayor o igual a 1.")]
+   /* [Range(1, int.MaxValue, ErrorMessage = "La página debe ser mayor o igual a 1.")]
     public int Pagina { get; set; } = 1;
 
     [Range(1, 100, ErrorMessage = "El tamaño de página debe estar entre 1 y 100.")]
-    public int TamanoPagina { get; set; } = 10;
+    public int TamanoPagina { get; set; } = 10;*/
 }
 
 public class NotaConTotalDto : Nota
@@ -39,7 +39,7 @@ public class NotaConTotalDto : Nota
 public class RespuestaPaginadaDto<T>
 {
     public IEnumerable<T> Items { get; set; } = Enumerable.Empty<T>();
-    public int Pagina { get; set; }
-    public int TamanoPagina { get; set; }
+   // public int Pagina { get; set; }
+    //public int TamanoPagina { get; set; }
     public int TotalRegistros { get; set; }
 }

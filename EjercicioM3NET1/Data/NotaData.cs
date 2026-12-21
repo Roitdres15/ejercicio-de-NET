@@ -36,8 +36,8 @@ public class NotaData : INotaData
                 filtro.Titulo,
                 filtro.Contenido,
                 Estado = (string?)null,
-                filtro.Pagina,
-                filtro.TamanoPagina
+                //filtro.Pagina,
+                //filtro.TamanoPagina
             },
             commandType: CommandType.StoredProcedure)).ToList();
 
@@ -46,8 +46,8 @@ public class NotaData : INotaData
         return new RespuestaPaginadaDto<Nota>
         {
             Items = resultados,
-            Pagina = filtro.Pagina,
-            TamanoPagina = filtro.TamanoPagina,
+            //Pagina = filtro.Pagina,
+            //TamanoPagina = filtro.TamanoPagina,
             TotalRegistros = total
         };
     }
