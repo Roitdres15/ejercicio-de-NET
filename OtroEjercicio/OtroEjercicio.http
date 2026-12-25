@@ -1,0 +1,6 @@
+@OtroEjercicio_HostAddress = http://localhost:5119
+
+GET {{OtroEjercicio_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
