@@ -2,7 +2,6 @@
 using OtroEjercicio.DTOs;
 using OtroEjercicio.Models;
 using Microsoft.Data.SqlClient;
-using OtroEjercicio.Models;
 using System.Data;
 
 namespace OtroEjercicio.Repositories.Interdaces

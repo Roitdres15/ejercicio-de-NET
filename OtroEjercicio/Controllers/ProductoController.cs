@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OtroEjercicio.DTOs;
 using OtroEjercicio.Models;
 using OtroEjercicio.Repositories.Interdaces;
@@ -20,7 +21,9 @@ namespace OtroEjercicio.Controllers
         }
 
         // GET: api/productos?nombre=teclado
+       
         [HttpGet]
+        //[Authorize]
         [ProducesResponseType(typeof(IEnumerable<ProductoResponseDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<IEnumerable<ProductoResponseDto>>> Obtener([FromQuery] string? nombre)
