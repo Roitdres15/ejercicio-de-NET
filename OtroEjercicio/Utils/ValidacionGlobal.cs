@@ -107,6 +107,13 @@ public static class ValidacionGlobal
             Status = StatusCodes.Status404NotFound,
             Extensions = { ["traceId"] = Activity.Current?.Id ?? http.TraceIdentifier }
         };
+    public static ValidationProblemDetails ErrorCampo(HttpContext http, string campo, string mensaje, int status = StatusCodes.Status400BadRequest, string titulo = "Solicitud inválida.")
+    => new(new Dictionary<string, string[]> { [campo] = new[] { mensaje } })
+    {
+        Title = titulo,
+        Status = status,
+        Extensions = { ["traceId"] = Activity.Current?.Id ?? http.TraceIdentifier }
+    };
 
     public static void ValidarQuery(IQueryCollection query, ModelStateDictionary modelState)
     {

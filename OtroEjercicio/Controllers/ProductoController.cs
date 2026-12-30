@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OtroEjercicio.DTOs;
-using OtroEjercicio.Repositories.Interdaces;
-using OtroEjercicio.Utils;
 using OtroEjercicio.Models;
+using OtroEjercicio.Repositories.Interdaces;
+using OtroEjercicio.Repositories.Interfaces;
+using OtroEjercicio.Utils;
 namespace OtroEjercicio.Controllers
 {
     [ApiController]
@@ -10,10 +11,12 @@ namespace OtroEjercicio.Controllers
     public class ProductosController : ControllerBase
     {
         private readonly IProductoRepository _repo;
+        private readonly ICategoriaRepository _categoriaRepo;
 
-        public ProductosController(IProductoRepository repo)
+        public ProductosController(IProductoRepository repo, ICategoriaRepository categoriaRepo)
         {
             _repo = repo;
+            _categoriaRepo = categoriaRepo;
         }
 
         // GET: api/productos?nombre=teclado
@@ -66,6 +69,11 @@ namespace OtroEjercicio.Controllers
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status409Conflict)]
         public async Task<ActionResult<ProductoResponseDto>> Crear([FromBody] ProductoRequestDto request)
         {
+            var categorias = await _categoriaRepo.ObtenerAsync(null);
+            if (!categorias.Any(c => c.Id == request.CategoriaId && c.Estado == "A"))
+                return BadRequest(ValidacionGlobal.ErrorCampo(
+                    HttpContext, nameof(request.CategoriaId), "La categoría indicada no existe o está inactiva."));
+
             var id = await _repo.CrearAsync(request);
             var creado = await _repo.ObtenerPorIdAsync(id);
 
@@ -80,34 +88,40 @@ namespace OtroEjercicio.Controllers
             });
         }
 
-        // PUT api/productos/{id}  
+        // PUT api/productos/{id}
         [HttpPut("{id}")]
         [ProducesResponseType(typeof(Producto), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status409Conflict)]
         public async Task<ActionResult<Producto>> ActualizarProducto([FromRoute] int id, [FromBody] ProductoRequestDto request)
         {
-            var actualizada = await _repo.ActualizarAsync(id, request);
-            if (!actualizada)
-                return NotFound(ValidacionGlobal.NoEncontrado(HttpContext, nameof(id), $"No existe el producto  con id {id} o ya fue eliminada."));
+            var categorias = await _categoriaRepo.ObtenerAsync(null);
+            if (!categorias.Any(c => c.Id == request.CategoriaId && c.Estado == "A"))
+                return BadRequest(ValidacionGlobal.ErrorCampo(
+                    HttpContext, nameof(request.CategoriaId), "La categoría indicada no existe o está inactiva."));
+
+            var actualizado = await _repo.ActualizarAsync(id, request);
+            if (!actualizado)
+                return NotFound(ValidacionGlobal.NoEncontrado(
+                    HttpContext, nameof(id), $"No existe el producto con id {id} o ya fue eliminado."));
 
             return Ok(await _repo.ObtenerPorIdAsync(id));
-
         }
 
-        //PUT de eliminar api/productos/{id}
+        // PUT api/productos/{id}/eliminar
         [HttpPut("{id}/eliminar")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status404NotFound)]
-
         public async Task<IActionResult> EliminarProducto([FromRoute] int id)
         {
-            var eliminada = await _repo.EliminarAsync(id);
-            if (!eliminada)
-                return NotFound(ValidacionGlobal.NoEncontrado(HttpContext, nameof(id), $"No existe la nota con id {id} o ya fue eliminada."));
+            var eliminado = await _repo.EliminarAsync(id);
+            if (!eliminado)
+                return NotFound(ValidacionGlobal.NoEncontrado(
+                    HttpContext, nameof(id), $"No existe el producto con id {id} o ya fue eliminado."));
 
-            return Ok(new { status = 200, mensaje = $"La nota con id {id} fue eliminada correctamente." });
+            return Ok(new { status = 200, mensaje = $"El producto con id {id} fue eliminado correctamente." });
         }
     }
 }

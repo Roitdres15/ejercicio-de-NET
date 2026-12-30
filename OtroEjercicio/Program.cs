@@ -1,9 +1,10 @@
 using Microsoft.Data.SqlClient;
 using OtroEjercicio.Middleware;
+using OtroEjercicio.Middleware;
 using OtroEjercicio.Repositories.Implementations;
 using OtroEjercicio.Repositories.Interdaces;
+using OtroEjercicio.Repositories.Interfaces;
 using OtroEjercicio.Utils;
-using OtroEjercicio.Middleware;
 using System.Data;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,7 @@ builder.Services.AddScoped<IDbConnection>(_ =>
 
 // Repositorio
 builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 
 //  Manejo global de errores 
 builder.Services.AddExceptionHandler<ManejadorExcepcionesGlobal>();
